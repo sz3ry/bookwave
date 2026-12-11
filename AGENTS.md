@@ -277,6 +277,18 @@ service at a time (no merged library): the **active service**, chosen in Setting
   `{ provider: 'audioteka', entry }` (library entry, no secrets). The old single
   `last_played_session` is copied into its service's key on first launch and then
   removed
+- **Storytel market**: catalog access is fixed by the `store` claim in the login JWT
+  (e.g. `STHP-PL`, `STHP-IT`), set from the signup country. The `store=` / `languages=`
+  query params and the client IP are ignored: a book from another market gives 404
+  details / 410 stream. The api.storytel.net search endpoints are gone (404); search
+  goes through storytel.com `/{country}/{country}/api/search.action`
+- **Audioteka API notes** (`https://api-audioteka.audioteka.com/v2`, HAL): the mobile
+  `Authenticate` command is unusable (401); the web login sets the httpOnly
+  `api_token` cookie, which works as a bearer on the mobile API.
+  `RefreshToken {refresh_id, device_id}` needs no auth and rotates the refresh id.
+  `/v2/products?phrase|query|q` ignores the text (search is Algolia, index and filters
+  from `/v2/me/algolia`). Series: `/v2/cycles/{id}` with `cycle_type: series` is a real
+  series, `generic` is an editorial collection
 
 ## Git Repository
 
